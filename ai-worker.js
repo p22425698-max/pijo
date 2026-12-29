@@ -25,7 +25,7 @@ self.onmessage = async ({data}) => {
       ...messages.filter(m => ["user", "assistant"].includes(m.role))
     ];
     const result = await generator(chat, {
-      max_new_tokens: 180,
+      max_new_tokens: 64,
       do_sample: false,
       return_full_text: false
     });
