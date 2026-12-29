@@ -18,12 +18,7 @@ self.onmessage = async ({data}) => {
           }
         }
       };
-      try {
-        generator = await pipeline("text-generation", "onnx-community/SmolLM2-360M-Instruct-ONNX", options);
-      } catch (primaryError) {
-        report("The main model could not start. Trying the smaller AI model...");
-        generator = await pipeline("text-generation", "onnx-community/SmolLM2-135M-Instruct-ONNX", options);
-      }
+      generator = await pipeline("text-generation", "onnx-community/SmolLM2-135M-Instruct-ONNX", options);
     }
     report("Generating a reply...");
     const chat = [

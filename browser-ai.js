@@ -71,7 +71,7 @@
       return;
     }
     try {
-      if (!worker) worker = new Worker(new URL("ai-worker.js?v=2", document.baseURI), {type: "module"});
+      if (!worker) worker = new Worker(new URL("ai-worker.js?v=3", document.baseURI), {type: "module"});
     } catch (error) {
       reject(error);
       return;
