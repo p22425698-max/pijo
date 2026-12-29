@@ -1982,10 +1982,19 @@ setInterval(checkTaskReminders, 15000);
         ].slice(-12);
 
       } catch (error) {
-        pending.textContent =
-          error?.message === "AI request cancelled."
-            ? "AI request cancelled."
-            : "The AI model could not load. Check your internet connection and try again. You can still ask about projects, services or contact details.";
+        pending.textContent = window.portfolioAIError?.(error) || "The AI model could not start.";
+        if (error?.message !== "AI request cancelled.") {
+          const links = document.createElement("div");
+          links.className = "guide-links";
+          [["work", "Projects"], ["services", "Services"], ["contact", "Contact"]].forEach(([id, label]) => {
+            const link = document.createElement("a");
+            link.href = "#" + id;
+            link.textContent = label;
+            link.onclick = () => appDialog.close();
+            links.append(link);
+          });
+          pending.append(links);
+        }
       } finally {
         aiBusy = false;
 
@@ -2411,6 +2420,6 @@ setInterval(checkTaskReminders, 15000);
   </svg>
 
 </a>
-<script src="browser-ai.js"></script>
+<script src="browser-ai.js?v=2"></script>
 </body>
 </html>

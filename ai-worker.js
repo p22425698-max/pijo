@@ -9,7 +9,7 @@ self.onmessage = async ({data}) => {
       const {pipeline, env} = await import("https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.7.2");
       env.allowLocalModels = false;
       if (env.backends.onnx.wasm) env.backends.onnx.wasm.numThreads = 1;
-      generator = await pipeline("text-generation", "onnx-community/SmolLM2-360M-Instruct-ONNX", {
+      const options = {
         device: "wasm",
         dtype: "q4",
         progress_callback: event => {
@@ -17,7 +17,13 @@ self.onmessage = async ({data}) => {
             report("Downloading AI model: " + Math.round(event.progress || 0) + "%");
           }
         }
-      });
+      };
+      try {
+        generator = await pipeline("text-generation", "onnx-community/SmolLM2-360M-Instruct-ONNX", options);
+      } catch (primaryError) {
+        report("The main model could not start. Trying the smaller AI model...");
+        generator = await pipeline("text-generation", "onnx-community/SmolLM2-135M-Instruct-ONNX", options);
+      }
     }
     report("Generating a reply...");
     const chat = [

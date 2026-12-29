@@ -10,6 +10,18 @@
   ];
 
   window.portfolioGuide = question => {
+    if (/^(hi|hello|hey|hallo|good (morning|afternoon|evening))[!. ]*$/i.test(question.trim())) {
+      return {text: "Hello! I can help you explore Prince's projects, services and contact details.", links: [["work", "Explore projects"], ["services", "Services"], ["contact", "Contact Prince"]]};
+    }
+    if (/how (do|can|to) (i |we )?(use|navigate|explore)|what can (you|this assistant) do|help me navigate/i.test(question)) {
+      return {text: "Use these links to explore Prince's work, services and contact options.", links: [["work", "Projects"], ["services", "Services"], ["contact", "Contact Prince"]]};
+    }
+    if (/process|how.*(project|work together).*run|how.*project.*start/i.test(question)) {
+      return {text: "Prince's project process covers discussion, design, development, testing and launch preparation.", links: [["process", "View the process"]]};
+    }
+    if (/what (tools|technologies|languages|skills)|tech(nology)? stack|what.*(learn|use).*code|where.*(based|located)/i.test(question)) {
+      return {text: "Prince is based in Kenya and is learning HTML, CSS, JavaScript and Python. His profile lists the tools he uses.", links: [["about", "About Prince"]]};
+    }
     if (/contact|email|whatsapp|hire|reach prince/i.test(question)) {
       return {text: "You can contact Prince by email or WhatsApp from the Contact section.", links: [["contact", "Contact Prince"]]};
     }
@@ -24,6 +36,15 @@
     }
     const match = destinations.find(item => item[2].test(question));
     return match ? {text: match[3], links: [[match[0], "View " + match[1]]]} : null;
+  };
+
+  window.portfolioAIError = error => {
+    const message = String(error?.message || "");
+    if (/cancelled/i.test(message)) return "AI request cancelled.";
+    if (/too long|timeout/i.test(message)) return "The AI took too long to respond. Try again on a faster connection or device.";
+    if (/memory|allocation|quota|out of bounds/i.test(message)) return "This device could not allocate enough space for the AI model. Try a desktop browser with more available memory.";
+    if (/fetch|network|load|download|worker|cors|import/i.test(message)) return "The browser could not download or start the AI model. Check your connection and try a recent Chrome or Edge browser.";
+    return "The AI model could not start on this device. You can retry or use the portfolio links below.";
   };
   let worker;
   let active;
@@ -50,7 +71,7 @@
       return;
     }
     try {
-      if (!worker) worker = new Worker(new URL("ai-worker.js", document.baseURI), {type: "module"});
+      if (!worker) worker = new Worker(new URL("ai-worker.js?v=2", document.baseURI), {type: "module"});
     } catch (error) {
       reject(error);
       return;
@@ -78,6 +99,7 @@
         }));
       }
       if (event.data.type === "error") {
+        console.error("Portfolio model:", event.data.text);
         finish();
         reset();
         reject(new Error(event.data.text));
