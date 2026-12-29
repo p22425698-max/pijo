@@ -1,0 +1,2331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Prince Mutua | Developer Portfolio</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --bg: #f5f7f3;
+      --card: #ffffff;
+      --text: #192c22;
+      --muted: #52665a;
+      --green: #175c41;
+      --soft: #dcece1;
+      --border: #d3dfd5;
+      --gold: #e5ac35;
+    }
+
+    body.dark {
+      --bg: #101c17;
+      --card: #1b2c23;
+      --text: #f0f6ef;
+      --muted: #b6c7bc;
+      --green: #8dd5a8;
+      --soft: #294536;
+      --border: #3b5143;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 120px;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button, input, select, textarea {
+      font: inherit;
+    }
+
+    button {
+      cursor: pointer;
+    }
+
+    button:disabled {
+      opacity: .6;
+      cursor: wait;
+    }
+
+    .container {
+      width: min(1180px, 90%);
+      margin: auto;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: var(--bg);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 14px;
+      min-height: 76px;
+      padding: 10px 0;
+    }
+
+    .logo {
+      font: bold 27px Georgia, serif;
+      letter-spacing: -1px;
+    }
+
+    nav {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 19px;
+    }
+
+    nav a:hover {
+      color: var(--green);
+      text-decoration: underline;
+    }
+
+    .btn {
+      display: inline-block;
+      background: #175c41;
+      color: white;
+      border: 1px solid #175c41;
+      border-radius: 9px;
+      padding: 11px 20px;
+      font-weight: bold;
+      transition: transform .2s, background .2s;
+    }
+
+    .btn:hover {
+      background: #237b55;
+      transform: translateY(-2px);
+    }
+
+    .outline {
+      background: transparent;
+      color: var(--text);
+      border-color: var(--border);
+    }
+
+    .outline:hover {
+      background: var(--soft);
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: 1.2fr .8fr;
+      gap: 7%;
+      align-items: center;
+      padding: 75px 0;
+    }
+
+    .eyebrow {
+      color: var(--green);
+      text-transform: uppercase;
+      font-size: 13px;
+      letter-spacing: 2px;
+      font-weight: bold;
+      margin-bottom: 12px;
+    }
+
+    h1, h2, h3 {
+      font-family: Georgia, serif;
+      font-weight: normal;
+      line-height: 1.15;
+    }
+
+    h1 {
+      font-size: clamp(48px, 6.5vw, 88px);
+      letter-spacing: -.06em;
+      margin-bottom: 22px;
+    }
+
+    h2 {
+      font-size: clamp(36px, 5vw, 60px);
+      letter-spacing: -.05em;
+      margin-bottom: 14px;
+    }
+
+    h3 {
+      font-size: 32px;
+      margin-bottom: 10px;
+    }
+
+    p {
+      color: var(--muted);
+    }
+
+    .lead {
+      font-size: 19px;
+      max-width: 590px;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 24px;
+    }
+
+    .hero-art {
+      aspect-ratio: 4 / 5;
+      position: relative;
+      overflow: hidden;
+      display: grid;
+      place-items: center;
+      background:
+        repeating-linear-gradient(
+          0deg, transparent 0 29px, #175c4118 30px
+        ),
+        repeating-linear-gradient(
+          90deg, transparent 0 29px, #175c4118 30px
+        ),
+        linear-gradient(140deg, #d9f0de, #8cb79a);
+      border-radius: 18px;
+      border: 1px solid #8ab198;
+    }
+
+    .monogram {
+      width: 65%;
+      aspect-ratio: 1;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      background: #dceee0;
+      color: #175c41;
+      border: 2px solid #568969;
+      font: clamp(65px, 10vw, 150px) Georgia, serif;
+      letter-spacing: -10px;
+      box-shadow: 12px 16px 0 #6e9f7e;
+    }
+
+    .art-label {
+      position: absolute;
+      bottom: 18px;
+      color: #174b31;
+      letter-spacing: 2px;
+      font-size: 12px;
+      font-weight: bold;
+    }
+
+    section {
+      padding: 48px 0;
+      border-top: 1px solid var(--border);
+    }
+
+    .section-heading {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 15px;
+      flex-wrap: wrap;
+      margin-bottom: 22px;
+    }
+
+    .project-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin: 20px 0 30px;
+    }
+
+    .project-nav a {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 7px 13px 7px 7px;
+      transition: transform .2s;
+      font-size: 14px;
+    }
+
+    .project-nav a:hover {
+      transform: translateY(-3px);
+      background: var(--soft);
+    }
+
+    .project-thumb {
+      width: 42px;
+      height: 42px;
+      border-radius: 8px;
+      object-fit: cover;
+      background: var(--soft);
+    }
+
+    .project {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      gap: 6%;
+      padding: 35px 0;
+      border-top: 1px solid var(--border);
+      scroll-margin-top: 100px;
+    }
+
+    .project-image {
+      display: block;
+      width: 100%;
+      height: 310px;
+      object-fit: cover;
+      border-radius: 16px;
+      background: var(--soft);
+      transition: transform .25s;
+    }
+
+    .project-photo {
+      overflow: hidden;
+      border-radius: 16px;
+    }
+
+    .project-photo:hover img {
+      transform: scale(1.04);
+    }
+
+    .project p {
+      margin-bottom: 12px;
+    }
+
+    .project ul {
+      padding-left: 20px;
+      margin: 12px 0 18px;
+      color: var(--muted);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px;
+      margin-top: 25px;
+    }
+
+    .process-grid {
+      grid-template-columns: repeat(4, 1fr);
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 24px;
+    }
+
+    .number {
+      display: inline-grid;
+      place-items: center;
+      background: var(--soft);
+      color: var(--green);
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      font-weight: bold;
+      margin-bottom: 16px;
+    }
+
+    .profile {
+      display: grid;
+      grid-template-columns: 1.2fr .8fr;
+      gap: 30px;
+      margin-top: 22px;
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 14px;
+    }
+
+    .tag {
+      padding: 6px 13px;
+      border: 1px solid var(--border);
+      border-radius: 25px;
+      font-size: 14px;
+    }
+
+    .contact-box {
+      padding: 35px;
+      background: var(--soft);
+      border-radius: 18px;
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      padding: 24px 0;
+    }
+
+    dialog {
+      width: min(650px, 94vw);
+      max-height: 92vh;
+      overflow: auto;
+      margin: auto;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 24px;
+      background: var(--card);
+      color: var(--text);
+    }
+
+    dialog::backdrop {
+      background: #0009;
+    }
+
+    .dialog-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .dialog-head h2 {
+      font-size: 30px;
+      margin: 0;
+    }
+
+    input, textarea, select {
+      width: 100%;
+      padding: 11px;
+      margin: 6px 0 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--bg);
+      color: var(--text);
+    }
+
+    .result {
+      padding: 14px;
+      background: var(--soft);
+      border-radius: 9px;
+      margin: 12px 0;
+    }
+
+    .row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .row input[type="checkbox"] {
+      width: auto;
+    }
+
+    .chat-log {
+      height: 300px;
+      overflow: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      padding: 12px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      margin: 12px 0;
+    }
+
+    .bubble {
+      padding: 12px;
+      background: var(--soft);
+      border-radius: 10px;
+      max-width: 88%;
+      align-self: flex-start;
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+    }
+
+    .bubble.user {
+      background: #175c41;
+      color: white;
+      align-self: flex-end;
+    }
+
+    .chat-form {
+      display: flex;
+      gap: 8px;
+    }
+
+    .chat-form input {
+      margin: 0;
+      min-width: 0;
+    }
+
+    /* HOTEL POS */
+
+    #pos-window {
+      width: min(1250px, 97vw);
+      height: 92vh;
+      max-width: none;
+      max-height: 95vh;
+      padding: 0;
+      border: none;
+      background: #f1f5f0;
+      color: #172b23;
+    }
+
+    .hotel-layout {
+      display: grid;
+      grid-template-columns: 190px 1fr;
+      height: 100%;
+    }
+
+    .hotel-sidebar {
+      background: #14271d;
+      color: white;
+      padding: 18px 12px;
+      overflow: auto;
+    }
+
+    .hotel-sidebar h3 {
+      color: #ffc34d;
+      font-size: 24px;
+      margin-bottom: 20px;
+    }
+
+    .hotel-sidebar button {
+      display: block;
+      width: 100%;
+      padding: 12px;
+      margin: 5px 0;
+      background: transparent;
+      color: white;
+      border: none;
+      text-align: left;
+      border-radius: 8px;
+    }
+
+    .hotel-sidebar button:hover,
+    .hotel-sidebar button.active {
+      background: #31513e;
+    }
+
+    .hotel-main {
+      overflow: auto;
+      min-width: 0;
+      padding: 20px;
+    }
+
+    .hotel-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .hotel-header h2 {
+      font-size: 30px;
+      margin: 0;
+    }
+
+    .hotel-cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(135px, 1fr));
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .hotel-card {
+      background: white;
+      color: #172b23;
+      border: 1px solid #d1ddd4;
+      border-radius: 12px;
+      padding: 16px;
+      text-align: left;
+    }
+
+    .hotel-action {
+      background: #175c41;
+      color: white;
+      padding: 10px 16px;
+      border: none;
+      border-radius: 8px;
+    }
+
+    .hotel-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 0;
+      border-bottom: 1px solid #d1ddd4;
+    }
+
+    .hotel-split {
+      display: grid;
+      grid-template-columns: 1fr 260px;
+      gap: 14px;
+    }
+
+    #pos-window select {
+      background: white;
+      color: #172b23;
+    }
+
+    #pos-window p {
+      color: #52665a;
+    }
+
+    @media (max-width: 850px) {
+      .hero, .project, .profile {
+        grid-template-columns: 1fr;
+        gap: 20px;
+      }
+
+      .hero {
+        padding: 35px 0;
+      }
+
+      .hero-art {
+        max-width: 340px;
+        aspect-ratio: 1.2;
+      }
+
+      .process-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .hotel-layout {
+        grid-template-columns: 1fr;
+        grid-template-rows: auto 1fr;
+      }
+
+      .hotel-sidebar {
+        display: flex;
+        gap: 5px;
+        overflow-x: auto;
+        padding: 8px;
+      }
+
+      .hotel-sidebar h3 {
+        display: none;
+      }
+
+      .hotel-sidebar button {
+        width: auto;
+        white-space: nowrap;
+      }
+
+      .hotel-split {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 550px) {
+      .grid, .process-grid {
+        grid-template-columns: 1fr;
+      }
+
+      nav {
+        gap: 10px;
+        font-size: 14px;
+      }
+
+      .project-image {
+        height: 230px;
+      }
+
+      .contact-box {
+        padding: 20px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      * {
+        transition: none !important;
+      }
+    }
+  .hero-art {
+    position: relative;
+    overflow: hidden;
+    border-radius: 20px;
+  }
+
+  .prince-photo {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center top;
+  }
+
+  .hero-art .art-label {
+    position: absolute;
+    bottom: 16px;
+    left: 16px;
+    background: #175c41;
+    color: white;
+    padding: 8px 16px;
+    border-radius: 30px;
+    font-weight: bold;
+  }
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="container navbar">
+    <a class="logo" href="#home">Prince Mutua</a>
+
+    <nav aria-label="Main navigation">
+      <a href="#home">Home</a>
+      <a href="#work">Work</a>
+      <a href="#services">Services</a>
+      <a href="#process">Process</a>
+      <a href="#about">About</a>
+      <a class="btn" href="#contact">Contact</a>
+      <button class="btn outline" id="theme">Theme</button>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+  <!-- HOME -->
+
+  <div class="container hero" id="home">
+    <div>
+      <p class="eyebrow">full-stack developer,Kenya</p>
+
+      <h1>Building digital experiences.</h1>
+
+      <p class="lead">
+        I'm Prince Mutua, an aspiring web developer building
+        interactive websites, business systems, useful applications
+        and AI-powered experiences.
+      </p>
+
+      <div class="actions">
+        <a class="btn" href="#work">Explore my work</a>
+        <a class="btn outline" href="#contact">
+          Discuss a project
+        </a>
+      </div>
+    </div>
+
+    <div class="hero-art">
+      <img src="prince.png"
+     alt="Prince Mutua"
+     class="prince-photo">
+      <span class="art-label">PRINCE MUTUA</span>
+    </div>
+  </div>
+
+  <!-- WORK -->
+
+  <section id="work">
+    <div class="container">
+
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">Selected projects</p>
+          <h2>Things I've built</h2>
+        </div>
+
+        <p>Explore and try my interactive applications.</p>
+      </div>
+
+      <div class="project-nav"
+           id="project-navigation"
+           aria-label="Project navigation">
+      </div>
+
+      <div id="project-list"></div>
+
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+
+  <section id="services">
+    <div class="container">
+
+      <p class="eyebrow">Services</p>
+      <h2>What I can build for you</h2>
+
+      <p>Digital solutions I'm developing skills to create.</p>
+
+      <div class="grid">
+
+        <article class="card">
+          <span class="number">01</span>
+          <h3>Websites</h3>
+          <p>
+            Responsive websites for businesses, personal brands
+            and portfolios, with contact forms and clear navigation.
+          </p>
+        </article>
+
+        <article class="card">
+          <span class="number">02</span>
+          <h3>Business Systems</h3>
+          <p>
+            Restaurant POS systems, inventory trackers,
+            sales dashboards and customer management tools.
+          </p>
+        </article>
+
+        <article class="card">
+          <span class="number">03</span>
+          <h3>Mobile Apps</h3>
+          <p>
+            Mobile-friendly applications and interfaces.
+            I'm learning mobile app development.
+          </p>
+        </article>
+
+        <article class="card">
+          <span class="number">04</span>
+          <h3>AI & Integrations</h3>
+          <p>
+            Conversational assistants, API-connected web apps
+            and automated digital tools.
+          </p>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- PROCESS -->
+
+  <section id="process">
+    <div class="container">
+
+      <p class="eyebrow">My Process</p>
+      <h2>How a project runs</h2>
+
+      <p>Every project starts with a clear plan.</p>
+
+      <div class="grid process-grid">
+
+        <article class="card">
+          <span class="number">01</span>
+          <h3>Discuss</h3>
+          <p>
+            We discuss your idea, goals and the features
+            you need.
+          </p>
+        </article>
+
+        <article class="card">
+          <span class="number">02</span>
+          <h3>Design</h3>
+          <p>
+            I plan the layout, navigation and user experience.
+          </p>
+        </article>
+
+        <article class="card">
+          <span class="number">03</span>
+          <h3>Develop</h3>
+          <p>
+            I build the website and connect its features.
+          </p>
+        </article>
+
+        <article class="card">
+          <span class="number">04</span>
+          <h3>Test & Launch</h3>
+          <p>
+            I test the features and prepare the website
+            for launch.
+          </p>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+
+  <section id="about">
+    <div class="container">
+
+      <p class="eyebrow">My Profile</p>
+      <h2>A bit about me</h2>
+
+      <div class="profile">
+
+        <div>
+          <p>
+            I'm Prince Mutua, an aspiring web developer
+            interested in building useful digital experiences.
+          </p>
+
+          <br>
+
+          <p>
+            I'm learning to create responsive websites,
+            interactive applications and AI assistants.
+            I want to develop practical solutions for
+            businesses and everyday users.
+          </p>
+        </div>
+
+        <article class="card">
+          <h3>Tools & Technologies</h3>
+          <p>Technologies I'm learning and using.</p>
+
+          <div class="tags">
+            <span class="tag">HTML</span>
+            <span class="tag">CSS</span>
+            <span class="tag">JavaScript</span>
+            <span class="tag">Python</span>
+            <span class="tag">Git</span>
+            <span class="tag">AI APIs</span>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+
+  <section id="contact">
+    <div class="container">
+      <div class="contact-box">
+
+        <p class="eyebrow">Get in touch</p>
+        <h2>Tell me what you need built.</h2>
+
+        <p>
+          Have a website or app idea?
+          Send me an email about your project.
+        </p>
+
+        <div class="actions">
+          <a class="btn"
+             href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=p22425698@gmail.com"
+             target="_blank"
+             rel="noopener noreferrer">
+            Contact me on Gmail
+          </a>
+
+          <a class="btn outline"
+             href="mailto:p22425698@gmail.com">
+            Send Email
+          </a>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="container">
+    &copy; <span id="year"></span> Prince Mutua
+    <a href="#home" style="float:right">Back to top ↑</a>
+  </div>
+</footer>
+
+<!-- PROJECT WINDOW -->
+
+<dialog id="app-dialog">
+  <div class="dialog-head">
+    <h2 id="app-title"></h2>
+
+    <button class="btn outline" id="close-app">
+      Close
+    </button>
+  </div>
+
+  <div id="app-content"></div>
+</dialog>
+
+<!-- HOTEL POS WINDOW -->
+
+<dialog id="pos-window">
+  <div class="hotel-layout">
+
+    <aside class="hotel-sidebar">
+      <h3>Prince Hotel</h3>
+
+      <button data-hpage="dashboard">Dashboard</button>
+      <button data-hpage="tables">Tables</button>
+      <button data-hpage="kitchen">Kitchen</button>
+      <button data-hpage="orders">Orders</button>
+      <button data-hpage="reports">Reports</button>
+    </aside>
+
+    <div class="hotel-main">
+
+      <div class="hotel-header">
+        <h2 id="hotel-title">Dashboard</h2>
+
+        <button class="hotel-action" id="hotel-close">
+          Close
+        </button>
+      </div>
+
+      <div id="hotel-view"></div>
+
+    </div>
+  </div>
+</dialog>
+
+<script>
+  const $ = id => document.getElementById(id);
+
+  $("year").textContent = new Date().getFullYear();
+
+  $("theme").onclick = () => {
+    document.body.classList.toggle("dark");
+  };
+
+  function readData(key) {
+    try {
+      return JSON.parse(localStorage.getItem(key)) || [];
+    } catch {
+      return [];
+    }
+  }
+
+  function saveData(key, value) {
+    try {
+      localStorage.setItem(key, JSON.stringify(value));
+    } catch {
+      alert("Browser storage is unavailable.");
+    }
+  }
+
+  /* PROJECTS AND PICTURES */
+
+  const projects = [
+    {
+      id: "calculator",
+      name: "Calculator",
+      category: "Web Application",
+      photo: "photo-1635070041078-e363dbe005cb",
+      description: "A calculator for everyday mathematical operations.",
+      features: ["Addition and subtraction", "Multiplication and division"]
+    },
+    {
+      id: "todo",
+      name: "To-Do List",
+      category: "Productivity",
+      photo: "photo-1484480974693-6ca0a78fb36b",
+      description: "Organize daily tasks and track your progress.",
+      features: ["Add and complete tasks", "Save tasks in your browser"]
+    },
+    {
+      id: "budget",
+      name: "Budget Tracker",
+      category: "Finance Tool",
+      photo: "photo-1554224155-6726b3ff858f",
+      description: "Track income, expenses and your remaining balance.",
+      features: ["Record transactions", "Calculate balances in KSh"]
+    },
+    {
+      id: "notes",
+      name: "Notes Workspace",
+      category: "Writing Tool",
+      photo: "photo-1517842645767-c639042777db",
+      description: "A simple workspace for writing and saving notes.",
+      features: ["Write notes", "Save notes locally"]
+    },
+    {
+      id: "quiz",
+      name: "Web Skills Quiz",
+      category: "Education",
+      photo: "photo-1498050108023-c5249f4df085",
+      description: "Test your HTML, CSS and JavaScript knowledge.",
+      features: ["Interactive questions", "Score and retry"]
+    },
+    {
+      id: "ai",
+      name: "AI Assistant",
+      category: "Artificial Intelligence",
+      photo: "photo-1677442136019-21780ecad995",
+      description: "A conversational assistant powered by a local AI model.",
+      features: ["Ask questions", "Generate replies using Ollama"]
+    },
+    {
+      id: "hotel-pos",
+      name: "Prince Hotel POS",
+      category: "Business System",
+      photo: "photo-1517248135467-4c7edcad34c4",
+      description: "A restaurant POS for tables, food orders and sales.",
+      features: [
+        "Table management",
+        "Food menu and cart",
+        "Kitchen dashboard",
+        "Order history and sales reports"
+      ]
+    }
+  ];
+
+  function photoURL(photo, width) {
+    return "https://images.unsplash.com/" + photo +
+      "?auto=format&fit=crop&w=" + width + "&q=85";
+  }
+
+  $("project-navigation").innerHTML = projects.map(p => `
+    <a href="#${p.id}">
+      <img class="project-thumb"
+           src="${photoURL(p.photo, 120)}"
+           alt="">
+      ${p.name}
+    </a>
+  `).join("");
+
+  $("project-list").innerHTML = projects.map((p, i) => `
+    <article class="project" id="${p.id}">
+
+      <div class="project-photo">
+        <img class="project-image"
+             src="${photoURL(p.photo, 1000)}"
+             alt="${p.name} illustrative photo"
+             loading="lazy">
+      </div>
+
+      <div>
+        <p class="eyebrow">
+          ${String(i + 1).padStart(2, "0")} / ${p.category}
+        </p>
+
+        <h3>${p.name}</h3>
+
+        <p>${p.description}</p>
+
+        <ul>
+          ${p.features.map(f => `<li>${f}</li>`).join("")}
+        </ul>
+
+        <button class="btn" data-app="${p.id}">
+          Open ${p.name} ↗
+        </button>
+      </div>
+
+    </article>
+  `).join("");
+
+  /* APPLICATIONS */
+
+  const appDialog = $("app-dialog");
+  const content = $("app-content");
+  let currentApp = "";
+
+  $("close-app").onclick = () => appDialog.close();
+
+  document.addEventListener("click", e => {
+    const button = e.target.closest("[data-app]");
+    if (!button) return;
+
+    const app = button.dataset.app;
+
+    if (app === "hotel-pos") {
+      openPOS();
+      return;
+    }
+
+    openApp(app);
+  });
+
+  function openApp(app) {
+    currentApp = app;
+    content.replaceChildren();
+
+    const apps = {
+      calculator,
+      todo,
+      budget,
+      notes,
+      quiz,
+      ai: chat
+    };
+
+    if (!apps[app]) return;
+
+    apps[app]();
+    appDialog.showModal();
+  }
+
+  /* CALCULATOR */
+
+  function calculator() {
+  $("app-title").textContent = "Prince Calculator";
+
+  content.innerHTML = `
+    <div class="phone-calc">
+      <div class="calc-screen">
+        <div id="calc-history"></div>
+        <div id="calc-display" aria-live="polite">0</div>
+      </div>
+
+      <div class="calc-keypad">
+        <button class="calc-gray" data-key="AC">AC</button>
+        <button class="calc-gray" data-key="+/-">±</button>
+        <button class="calc-gray" data-key="%">%</button>
+        <button class="calc-orange" data-key="/">÷</button>
+
+        <button data-key="7">7</button>
+        <button data-key="8">8</button>
+        <button data-key="9">9</button>
+        <button class="calc-orange" data-key="*">×</button>
+
+        <button data-key="4">4</button>
+        <button data-key="5">5</button>
+        <button data-key="6">6</button>
+        <button class="calc-orange" data-key="-">−</button>
+
+        <button data-key="1">1</button>
+        <button data-key="2">2</button>
+        <button data-key="3">3</button>
+        <button class="calc-orange" data-key="+">+</button>
+
+        <button class="calc-zero" data-key="0">0</button>
+        <button data-key=".">.</button>
+        <button class="calc-orange" data-key="=">=</button>
+      </div>
+    </div>
+  `;
+
+  let entry = "0";
+  let stored = null;
+  let operator = null;
+  let fresh = true;
+
+  const display = $("calc-display");
+  const history = $("calc-history");
+  const keypad = content.querySelector(".calc-keypad");
+
+  function update() {
+    const parts = entry.split(".");
+    const whole = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+
+    display.textContent =
+      whole + (parts.length > 1 ? "." + parts[1] : "");
+  }
+
+  function calculate(a, b, op) {
+    if (op === "+") return a + b;
+    if (op === "-") return a - b;
+    if (op === "*") return a * b;
+    if (op === "/") return b === 0 ? NaN : a / b;
+  }
+
+  function press(key) {
+    if (key === "AC") {
+      entry = "0";
+      stored = null;
+      operator = null;
+      fresh = true;
+      history.textContent = "";
+    }
+
+    else if (/^[0-9]$/.test(key)) {
+      if (fresh || entry === "Error") {
+        entry = "0";
+        fresh = false;
+      }
+
+      if (entry.length < 12) {
+        entry = entry === "0" ? key : entry + key;
+      }
+    }
+
+    else if (key === ".") {
+      if (fresh || entry === "Error") {
+        entry = "0";
+        fresh = false;
+      }
+
+      if (!entry.includes(".")) entry += ".";
+    }
+
+    else if (key === "+/-") {
+      if (entry !== "Error") {
+        entry = entry.startsWith("-")
+          ? entry.slice(1)
+          : "-" + entry;
+
+        fresh = false;
+      }
+    }
+
+    else if (key === "%") {
+      if (entry !== "Error") {
+        entry = String(Number(entry) / 100);
+      }
+    }
+
+    else if (["+", "-", "*", "/", "="].includes(key)) {
+      if (entry === "Error") {
+        entry = "0";
+        stored = null;
+        operator = null;
+      }
+
+      if (operator !== null && stored !== null && !fresh) {
+        const result = calculate(stored, Number(entry), operator);
+
+        if (!Number.isFinite(result)) {
+          entry = "Error";
+          stored = null;
+          operator = null;
+          fresh = true;
+          history.textContent = "Cannot calculate";
+          update();
+          return;
+        }
+
+        entry = String(Number(result.toPrecision(12)));
+      }
+
+      if (key === "=") {
+        history.textContent = "";
+        stored = null;
+        operator = null;
+        fresh = true;
+      } else {
+        stored = Number(entry);
+        operator = key;
+        fresh = true;
+
+        const symbols = {
+          "+": "+",
+          "-": "−",
+          "*": "×",
+          "/": "÷"
+        };
+
+        history.textContent = entry + " " + symbols[key];
+      }
+    }
+
+    update();
+  }
+
+  keypad.onclick = e => {
+    const button = e.target.closest("[data-key]");
+    if (button) press(button.dataset.key);
+  };
+
+  content.onkeydown = e => {
+    if (currentApp !== "calculator") return;
+
+    const key =
+      e.key === "Enter" ? "=" :
+      e.key === "Escape" ? null :
+      e.key === "Delete" ? "AC" :
+      e.key;
+
+    if (key && /^[0-9.+*/=%-]$/.test(key)) {
+      e.preventDefault();
+      press(key);
+    } else if (key === "AC") {
+      e.preventDefault();
+      press(key);
+    }
+  };
+}
+
+  /* TO-DO LIST */
+/* TO-DO LIST WITH ALARMS */
+
+let taskAudio = null;
+
+function enableTaskSound() {
+  try {
+    if (!taskAudio) {
+      taskAudio = new AudioContext();
+    }
+
+    if (taskAudio.state === "suspended") {
+      taskAudio.resume();
+    }
+  } catch {}
+}
+
+function playTaskAlarm() {
+  if (!taskAudio || taskAudio.state !== "running") return;
+
+  const start = taskAudio.currentTime;
+
+  for (let i = 0; i < 4; i++) {
+    const oscillator = taskAudio.createOscillator();
+    const volume = taskAudio.createGain();
+
+    oscillator.type = "sine";
+    oscillator.frequency.value = 850;
+
+    volume.gain.setValueAtTime(0.12, start + i * 0.35);
+    volume.gain.exponentialRampToValueAtTime(
+      0.001,
+      start + i * 0.35 + 0.24
+    );
+
+    oscillator.connect(volume);
+    volume.connect(taskAudio.destination);
+
+    oscillator.start(start + i * 0.35);
+    oscillator.stop(start + i * 0.35 + 0.25);
+  }
+}
+
+function todo() {
+  $("app-title").textContent = "Smart To-Do & Reminders";
+
+  const tasks = readData("pm-tasks");
+
+  content.innerHTML = `
+    <div class="result">
+      <strong>Task Reminder</strong>
+      <p>Choose a date and time for your task.</p>
+    </div>
+
+    <form id="task-form">
+      <label for="task-input">Task name</label>
+
+      <input
+        id="task-input"
+        placeholder="e.g. Study Python"
+        maxlength="200"
+        required
+      >
+
+      <label for="task-time">Reminder date and time</label>
+
+      <input
+        id="task-time"
+        type="datetime-local"
+      >
+
+      <button class="btn" type="submit">
+        Add Task
+      </button>
+    </form>
+
+    <div style="margin: 15px 0">
+      <button class="btn outline" id="enable-reminders">
+        Enable Alarm & Notifications
+      </button>
+    </div>
+
+    <p id="reminder-status"></p>
+
+    <h3 style="margin-top: 20px">My Tasks</h3>
+
+    <div id="task-list"></div>
+  `;
+
+  $("enable-reminders").onclick = async () => {
+    enableTaskSound();
+
+    if ("Notification" in window) {
+      try {
+        const permission = await Notification.requestPermission();
+
+        $("reminder-status").textContent =
+          permission === "granted"
+            ? "Notifications enabled."
+            : "Notifications blocked. You can still use alarm sounds.";
+      } catch {
+        $("reminder-status").textContent =
+          "Notifications are unavailable in this browser.";
+      }
+    } else {
+      $("reminder-status").textContent =
+        "Alarm sound enabled if supported by your browser.";
+    }
+
+    playTaskAlarm();
+  };
+
+  function renderTasks() {
+    const list = $("task-list");
+    list.replaceChildren();
+
+    if (!tasks.length) {
+      list.textContent = "No tasks yet.";
+      return;
+    }
+
+    tasks.forEach((task, index) => {
+      const card = document.createElement("div");
+      card.className = "result";
+
+      const row = document.createElement("div");
+      row.className = "row";
+
+      const check = document.createElement("input");
+      check.type = "checkbox";
+      check.checked = !!task.done;
+      check.setAttribute("aria-label", "Complete " + task.text);
+
+      const title = document.createElement("strong");
+      title.textContent = task.text;
+      title.style.flex = "1";
+
+      if (task.done) {
+        title.style.textDecoration = "line-through";
+      }
+
+      check.onchange = () => {
+        task.done = check.checked;
+        saveData("pm-tasks", tasks);
+        renderTasks();
+      };
+
+      const del = document.createElement("button");
+      del.className = "btn outline";
+      del.textContent = "Delete";
+
+      del.onclick = () => {
+        tasks.splice(index, 1);
+        saveData("pm-tasks", tasks);
+        renderTasks();
+      };
+
+      row.append(check, title, del);
+      card.append(row);
+
+      const reminder = document.createElement("p");
+
+      reminder.textContent = task.due
+        ? "⏰ " + new Date(task.due).toLocaleString() +
+          (task.alarmed ? " · Reminder fired" : "")
+        : "No reminder set";
+
+      card.append(reminder);
+      list.append(card);
+    });
+  }
+
+  $("task-form").onsubmit = e => {
+    e.preventDefault();
+    enableTaskSound();
+
+    const text = $("task-input").value.trim();
+    const due = $("task-time").value;
+
+    if (!text) return;
+
+    if (due && new Date(due).getTime() <= Date.now()) {
+      $("reminder-status").textContent =
+        "Choose a future date and time.";
+      return;
+    }
+
+    tasks.push({
+      text,
+      done: false,
+      due,
+      alarmed: false
+    });
+
+    saveData("pm-tasks", tasks);
+
+    e.target.reset();
+    renderTasks();
+  };
+
+  renderTasks();
+}
+
+/* CHECK REMINDERS EVEN WHEN THE TASK WINDOW IS CLOSED */
+
+function checkTaskReminders() {
+  const tasks = readData("pm-tasks");
+
+  if (!Array.isArray(tasks)) return;
+
+  const dueTasks = tasks.filter(task =>
+    !task.done &&
+    !task.alarmed &&
+    task.due &&
+    new Date(task.due).getTime() <= Date.now()
+  );
+
+  if (!dueTasks.length) return;
+
+  dueTasks.forEach(task => {
+    task.alarmed = true;
+  });
+
+  saveData("pm-tasks", tasks);
+
+  playTaskAlarm();
+
+  const message = dueTasks.map(t => t.text).join("\n");
+
+  if (
+    "Notification" in window &&
+    Notification.permission === "granted"
+  ) {
+    try {
+      new Notification("⏰ Prince Portfolio Reminder", {
+        body: message
+      });
+      return;
+    } catch {}
+  }
+
+  if (!document.hidden) {
+    alert("Task reminder:\n" + message);
+  }
+}
+
+setInterval(checkTaskReminders, 15000);
+ 
+
+  function budget() {
+    $("app-title").textContent = "Budget Tracker";
+
+    const records = readData("pm-budget");
+
+    content.innerHTML = `
+      <form id="budget-form">
+        <label>Description</label>
+        <input id="budget-desc"
+               placeholder="e.g. Lunch" required>
+
+        <label>Amount in KSh</label>
+        <input id="budget-amount"
+               type="number" min="0.01" step="0.01" required>
+
+        <label>Type</label>
+        <select id="budget-type">
+          <option value="income">Income</option>
+          <option value="expense">Expense</option>
+        </select>
+
+        <button class="btn">Add Transaction</button>
+      </form>
+
+      <div class="result" id="budget-result"></div>
+      <div id="budget-records"></div>
+    `;
+
+    function render() {
+      let income = 0;
+      let expenses = 0;
+
+      const list = $("budget-records");
+      list.replaceChildren();
+
+      records.forEach((record, i) => {
+        if (record.type === "income") {
+          income += record.amount;
+        } else {
+          expenses += record.amount;
+        }
+
+        const row = document.createElement("div");
+        row.className = "row";
+
+        const text = document.createElement("span");
+        text.textContent =
+          record.desc + " · KSh " + record.amount.toFixed(2);
+
+        const del = document.createElement("button");
+        del.className = "btn outline";
+        del.textContent = "Delete";
+
+        del.onclick = () => {
+          records.splice(i, 1);
+          saveData("pm-budget", records);
+          render();
+        };
+
+        row.append(text, del);
+        list.append(row);
+      });
+
+      $("budget-result").textContent =
+        "Income: KSh " + income.toFixed(2) +
+        " | Expenses: KSh " + expenses.toFixed(2) +
+        " | Balance: KSh " + (income - expenses).toFixed(2);
+    }
+
+    $("budget-form").onsubmit = e => {
+      e.preventDefault();
+
+      const desc = $("budget-desc").value.trim();
+      const amount = Number($("budget-amount").value);
+      const type = $("budget-type").value;
+
+      if (!desc || !Number.isFinite(amount) || amount <= 0) {
+        return;
+      }
+
+      records.push({desc, amount, type});
+      saveData("pm-budget", records);
+
+      e.target.reset();
+      render();
+    };
+
+    render();
+  }
+
+  /* NOTES */
+
+  function notes() {
+    $("app-title").textContent = "Notes Workspace";
+
+    content.innerHTML = `
+      <label for="note-text">Your notes</label>
+
+      <textarea id="note-text" rows="10"
+                placeholder="Write your notes here..."></textarea>
+
+      <button class="btn" id="save-note">Save Notes</button>
+
+      <div class="result" id="note-status">Ready</div>
+    `;
+
+    try {
+      $("note-text").value =
+        localStorage.getItem("pm-notes") || "";
+    } catch {}
+
+    $("save-note").onclick = () => {
+      try {
+        localStorage.setItem(
+          "pm-notes",
+          $("note-text").value
+        );
+
+        $("note-status").textContent = "Notes saved.";
+      } catch {
+        $("note-status").textContent = "Unable to save notes.";
+      }
+    };
+  }
+
+  /* QUIZ */
+
+  function quiz() {
+    $("app-title").textContent = "Web Skills Quiz";
+
+    const questions = [
+      {
+        q: "What creates the structure of a web page?",
+        options: ["HTML", "CSS", "Python"],
+        answer: 0
+      },
+      {
+        q: "Which language styles websites?",
+        options: ["SQL", "CSS", "Python"],
+        answer: 1
+      },
+      {
+        q: "Which language adds browser interactions?",
+        options: ["HTML", "CSS", "JavaScript"],
+        answer: 2
+      },
+      {
+        q: "Which HTML tag creates a link?",
+        options: ["<p>", "<a>", "<div>"],
+        answer: 1
+      }
+    ];
+
+    let index = 0;
+    let score = 0;
+
+    function show() {
+      content.replaceChildren();
+
+      if (index === questions.length) {
+        const result = document.createElement("div");
+        result.className = "result";
+        result.textContent =
+          "Your score: " + score + " / " + questions.length;
+
+        const retry = document.createElement("button");
+        retry.className = "btn";
+        retry.textContent = "Try Again";
+
+        retry.onclick = () => {
+          index = 0;
+          score = 0;
+          show();
+        };
+
+        content.append(result, retry);
+        return;
+      }
+
+      const question = questions[index];
+      const heading = document.createElement("h3");
+      heading.textContent = question.q;
+      content.append(heading);
+
+      question.options.forEach((option, i) => {
+        const button = document.createElement("button");
+        button.className = "btn";
+        button.style.margin = "6px";
+        button.textContent = option;
+
+        button.onclick = () => {
+          if (i === question.answer) score++;
+          index++;
+          show();
+        };
+
+        content.append(button);
+      });
+    }
+
+    show();
+  }
+
+  /* LOCAL AI CHAT */
+
+  let messages = [];
+  let aiBusy = false;
+
+  function chat() {
+    $("app-title").textContent = "Prince AI Assistant";
+
+    content.innerHTML = `
+      <p>
+        AI runs in your browser. Sending your first message downloads a model. WebGPU and a compatible browser are required.
+      </p>
+
+      <div class="chat-log" id="chat-log"
+           role="log" aria-live="polite"></div>
+
+      <form class="chat-form" id="chat-form">
+        <input id="chat-input"
+               placeholder="Ask a question..."
+               maxlength="2000" required>
+
+        <button class="btn" id="send-chat">Send</button>
+      </form>
+
+      <button class="btn outline"
+              id="reset-chat"
+              style="margin-top:12px">
+        New Chat
+      </button>
+    `;
+
+    const log = $("chat-log");
+
+    function bubble(text, role) {
+      const el = document.createElement("div");
+      el.className = "bubble " + role;
+      el.textContent = text;
+      log.append(el);
+      log.scrollTop = log.scrollHeight;
+      return el;
+    }
+
+    bubble(
+      "Hello! I'm Prince's portfolio assistant. How can I help?",
+      "assistant"
+    );
+
+    messages.forEach(m => bubble(m.content, m.role));
+
+    $("reset-chat").onclick = () => {
+      if (aiBusy) return;
+
+      messages = [];
+      log.replaceChildren();
+      bubble("New conversation started.", "assistant");
+    };
+
+    $("chat-form").onsubmit = async e => {
+      e.preventDefault();
+
+      if (aiBusy) return;
+
+      const question = $("chat-input").value.trim();
+      if (!question) return;
+
+      aiBusy = true;
+      $("send-chat").disabled = true;
+      $("reset-chat").disabled = true;
+
+      bubble(question, "user");
+      $("chat-input").value = "";
+
+      const pending = bubble("Thinking...", "assistant");
+
+      const next = [
+        ...messages,
+        {role: "user", content: question}
+      ].slice(-12);
+
+      try {
+        const response = await window.portfolioAIRequest(next, status => { pending.textContent = status; });
+
+        if (!response.ok) throw new Error("AI unavailable");
+
+        const data = await response.json();
+
+        if (!data.answer) throw new Error("Empty response");
+
+        pending.textContent = data.answer;
+
+        messages = [
+          ...next,
+          {role: "assistant", content: data.answer}
+        ].slice(-12);
+
+      } catch {
+        pending.textContent =
+          "AI could not start. Use a WebGPU-compatible browser on HTTPS and check your connection. See the message in the browser console.";
+      } finally {
+        aiBusy = false;
+
+        if ($("send-chat")) $("send-chat").disabled = false;
+        if ($("reset-chat")) $("reset-chat").disabled = false;
+
+        log.scrollTop = log.scrollHeight;
+      }
+    };
+  }
+
+  /* HOTEL POS */
+
+  const menu = [
+    {name: "Chicken & Rice", price: 650, icon: "🍗"},
+    {name: "Beef Pilau", price: 500, icon: "🍛"},
+    {name: "Chapati", price: 60, icon: "🫓"},
+    {name: "Chips", price: 250, icon: "🍟"},
+    {name: "Burger", price: 450, icon: "🍔"},
+    {name: "Tea", price: 80, icon: "☕"},
+    {name: "Juice", price: 200, icon: "🧃"},
+    {name: "Water", price: 60, icon: "💧"}
+  ];
+
+  let orders = readData("pm-hotel-pos");
+  let cart = [];
+  let table = 1;
+  let page = "dashboard";
+
+  const posDialog = $("pos-window");
+  const view = $("hotel-view");
+
+  function money(n) {
+    return "KSh " + Number(n).toLocaleString("en-KE");
+  }
+
+  function total(items) {
+    return items.reduce(
+      (sum, item) => sum + item.price * item.qty,
+      0
+    );
+  }
+
+  function openPOS() {
+    page = "dashboard";
+    renderPOS();
+    posDialog.showModal();
+  }
+
+  function navigatePOS(next) {
+    page = next;
+    renderPOS();
+  }
+
+  $("hotel-close").onclick = () => posDialog.close();
+
+  function renderPOS() {
+    const paid = orders.filter(o => o.payment);
+    const open = orders.filter(o => !o.payment);
+
+    const revenue = paid.reduce(
+      (sum, o) => sum + total(o.items), 0
+    );
+
+    $("hotel-title").textContent = {
+      dashboard: "Hotel Dashboard",
+      tables: "Table Management",
+      sale: "Food Menu · Table " + table,
+      kitchen: "Kitchen Orders",
+      orders: "Order History",
+      reports: "Sales Reports"
+    }[page];
+
+    posDialog.querySelectorAll("[data-hpage]").forEach(b => {
+      b.classList.toggle(
+        "active", b.dataset.hpage === page
+      );
+    });
+
+    /* DASHBOARD */
+
+    if (page === "dashboard") {
+      view.innerHTML = `
+        <p>Welcome to Prince Hotel Restaurant.</p>
+
+        <div class="hotel-cards" style="margin-top:18px">
+          <div class="hotel-card">
+            <p>Total sales</p>
+            <h3>${money(revenue)}</h3>
+          </div>
+
+          <div class="hotel-card">
+            <p>Open orders</p>
+            <h3>${open.length}</h3>
+          </div>
+
+          <div class="hotel-card">
+            <p>Paid bills</p>
+            <h3>${paid.length}</h3>
+          </div>
+        </div>
+
+        <button class="hotel-action" data-go="tables">
+          Start Order
+        </button>
+      `;
+    }
+
+    /* TABLES */
+
+    if (page === "tables") {
+      view.innerHTML = `
+        <div class="hotel-cards">
+          ${Array.from({length: 8}, (_, i) => {
+            const n = i + 1;
+            const busy = open.some(o => o.table === n);
+
+            return `
+              <button class="hotel-card" data-table="${n}">
+                <span style="font-size:32px">🪑</span>
+                <h3>Table ${n}</h3>
+                <p>${busy ? "Occupied" : "Available"}</p>
+              </button>
+            `;
+          }).join("")}
+        </div>
+      `;
+    }
+
+    /* FOOD MENU */
+
+    if (page === "sale") {
+      view.innerHTML = `
+        <div class="hotel-split">
+
+          <div class="hotel-cards">
+            ${menu.map((food, i) => `
+              <button class="hotel-card" data-food="${i}">
+                <span style="font-size:32px">${food.icon}</span>
+                <h3 style="font-size:21px">${food.name}</h3>
+                <p>${money(food.price)}</p>
+              </button>
+            `).join("")}
+          </div>
+
+          <div class="hotel-card">
+            <h3>Current Order</h3>
+
+            ${cart.length ? cart.map(item => `
+              <div class="hotel-row">
+                <span>${menu[item.id].name}</span>
+
+                <span>
+                  <button data-minus="${item.id}">−</button>
+                  ${item.qty}
+                  <button data-food="${item.id}">+</button>
+                </span>
+              </div>
+            `).join("") : "<p>Cart is empty.</p>"}
+
+            <h3 style="margin-top:16px">
+              ${money(total(cart))}
+            </h3>
+
+            <button class="hotel-action"
+                    data-send="yes"
+                    style="width:100%">
+              Send to Kitchen
+            </button>
+          </div>
+
+        </div>
+      `;
+    }
+
+    /* KITCHEN */
+
+    if (page === "kitchen") {
+      const tickets = open.filter(o => o.stage !== "Ready");
+
+      view.innerHTML = tickets.length
+        ? tickets.map(o => `
+          <div class="hotel-card" style="margin-bottom:12px">
+            <h3>Table ${o.table} · #${o.id}</h3>
+            <p>Status: ${o.stage}</p>
+
+            ${o.items.map(i => `
+              <div class="hotel-row">
+                <span>${menu[i.id].name}</span>
+                <strong>× ${i.qty}</strong>
+              </div>
+            `).join("")}
+
+            <button class="hotel-action"
+                    data-stage="${o.id}"
+                    style="margin-top:12px">
+              ${o.stage === "Waiting"
+                ? "Start Cooking" : "Mark Ready"}
+            </button>
+          </div>
+        `).join("")
+        : "<p>No pending kitchen orders.</p>";
+    }
+
+    /* ORDERS */
+
+    if (page === "orders") {
+      view.innerHTML = orders.length
+        ? [...orders].reverse().map(o => `
+          <div class="hotel-card" style="margin-bottom:12px">
+            <h3>Order #${o.id}</h3>
+
+            <p>
+              Table ${o.table} ·
+              ${o.payment ? "Paid" : o.stage}
+            </p>
+
+            ${o.items.map(i => `
+              <div class="hotel-row">
+                <span>${menu[i.id].name} × ${i.qty}</span>
+                <strong>${money(i.price * i.qty)}</strong>
+              </div>
+            `).join("")}
+
+            <h3>${money(total(o.items))}</h3>
+
+            ${o.payment
+              ? `<p>Recorded payment: ${o.payment}</p>`
+              : `
+                <select id="method-${o.id}">
+                  <option>Cash</option>
+                  <option>M-Pesa</option>
+                  <option>Card</option>
+                </select>
+
+                <button class="hotel-action" data-pay="${o.id}">
+                  Record Payment
+                </button>
+              `}
+          </div>
+        `).join("")
+        : "<p>No orders yet.</p>";
+    }
+
+    /* REPORTS */
+
+    if (page === "reports") {
+      view.innerHTML = `
+        <div class="hotel-card">
+          <p>Total recorded sales</p>
+          <h3>${money(revenue)}</h3>
+          <p>${paid.length} completed bills</p>
+        </div>
+
+        <div class="hotel-card" style="margin-top:12px">
+          <h3>Payment Breakdown</h3>
+
+          ${["Cash", "M-Pesa", "Card"].map(method => {
+            const amount = paid
+              .filter(o => o.payment === method)
+              .reduce((sum, o) => sum + total(o.items), 0);
+
+            return `
+              <div class="hotel-row">
+                <span>${method}</span>
+                <strong>${money(amount)}</strong>
+              </div>
+            `;
+          }).join("")}
+        </div>
+      `;
+    }
+  }
+
+  posDialog.addEventListener("click", e => {
+    const button = e.target.closest("button");
+    if (!button) return;
+
+    const d = button.dataset;
+
+    if (d.hpage || d.go) {
+      navigatePOS(d.hpage || d.go);
+      return;
+    }
+
+    if (d.table) {
+      if (cart.length && table !== Number(d.table)) {
+        alert("Finish the current cart first.");
+        return;
+      }
+
+      table = Number(d.table);
+      navigatePOS("sale");
+      return;
+    }
+
+    if (d.food !== undefined) {
+      const id = Number(d.food);
+      const item = cart.find(i => i.id === id);
+
+      if (item) {
+        item.qty++;
+      } else {
+        cart.push({
+          id,
+          price: menu[id].price,
+          qty: 1
+        });
+      }
+
+      renderPOS();
+      return;
+    }
+
+    if (d.minus !== undefined) {
+      const item = cart.find(i => i.id === Number(d.minus));
+
+      if (item) item.qty--;
+
+      cart = cart.filter(i => i.qty > 0);
+      renderPOS();
+      return;
+    }
+
+    if (d.send) {
+      if (!cart.length) {
+        alert("Add food first.");
+        return;
+      }
+
+      orders.push({
+        id: Math.max(0, ...orders.map(o => o.id)) + 1,
+        table,
+        items: cart.map(i => ({...i})),
+        stage: "Waiting",
+        payment: null,
+        date: new Date().toISOString()
+      });
+
+      cart = [];
+      saveData("pm-hotel-pos", orders);
+      navigatePOS("kitchen");
+      return;
+    }
+
+    if (d.stage) {
+      const order = orders.find(
+        o => o.id === Number(d.stage)
+      );
+
+      if (order) {
+        order.stage = order.stage === "Waiting"
+          ? "Cooking" : "Ready";
+
+        saveData("pm-hotel-pos", orders);
+        renderPOS();
+      }
+
+      return;
+    }
+
+    if (d.pay) {
+      const id = Number(d.pay);
+      const order = orders.find(o => o.id === id);
+
+      if (order && !order.payment) {
+        order.payment = $("method-" + id).value;
+
+        saveData("pm-hotel-pos", orders);
+        renderPOS();
+      }
+    }
+  });
+</script>
+<style>
+  .whatsapp-button {
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    width: 62px;
+    height: 62px;
+    display: grid;
+    place-items: center;
+    background: #25d366;
+    border-radius: 50%;
+    box-shadow: 0 5px 20px #0003;
+    z-index: 1000;
+    transition: transform .2s;
+  }
+
+  .whatsapp-button:hover {
+    transform: scale(1.1);
+  }
+
+  .whatsapp-button svg {
+    width: 36px;
+    height: 36px;
+    fill: none;
+    stroke: white;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+</style>
+
+<a class="whatsapp-button"
+   href="https://wa.me/254742296084?text=Hi%20Prince%20Mutua%2C%20I%20saw%20your%20portfolio%20and%20I%27d%20like%20to%20talk%20about%20a%20project."
+   target="_blank"
+   rel="noopener noreferrer"
+   aria-label="Chat with Prince Mutua on WhatsApp"
+   title="Chat on WhatsApp">
+
+  <svg viewBox="0 0 24 24" aria-hidden="true">
+    <path d="M20.5 11.5a8.5 8.5 0 0 1-12.7 7.4L3 20l1.3-4.7A8.5 8.5 0 1 1 20.5 11.5Z"/>
+    <path d="M8.5 7.5
+             c-.7 0-1.3.9-1.1 1.8
+             c.6 3.1 3.5 6 6.6 6.6
+             c.9.2 1.8-.4 1.8-1.1
+             l-2.3-1.4-1.1 1
+             c-1.5-.7-2.8-2-3.5-3.5
+             l1-1.1Z"/>
+  </svg>
+
+</a>
+<script src="browser-ai.js"></script>
+</body>
+</html>
