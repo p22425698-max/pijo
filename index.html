@@ -687,6 +687,13 @@
     font-weight: bold;
   }
   [hidden] { display: none !important; }
+  .food-art { display: block; width: 100%; height: auto; border-radius: 10px; }
+  .food-menu-card { padding: 8px; overflow: hidden; transition: box-shadow .2s, transform .2s; }
+  .food-menu-card:hover { box-shadow: 0 5px 16px #183d2925; transform: translateY(-2px); }
+  .food-menu-card h3 { margin: 7px 4px 0; font-size: 19px; }
+  .food-menu-card p { margin: 0 4px 4px; }
+  .food-line { display: flex; align-items: center; gap: 10px; }
+  .food-line .food-art { width: 64px; flex: 0 0 64px; border-radius: 7px; }
   .menu-toggle { display: none; }
   nav a[aria-current="location"] { color: var(--green); text-decoration: underline; }
   .ai-option { display: flex; align-items: center; gap: 8px; margin-top: 12px; font-size: .9rem; }
@@ -1020,6 +1027,7 @@
   </div>
 </dialog>
 
+<script src="food-art.js?v=1"></script>
 <script>
   const $ = id => document.getElementById(id);
 
@@ -2133,9 +2141,9 @@ setInterval(checkTaskReminders, 15000);
 
           <div class="hotel-cards">
             ${menu.map((food, i) => `
-              <button class="hotel-card" data-food="${i}">
-                <span style="font-size:32px">${food.icon}</span>
-                <h3 style="font-size:21px">${food.name}</h3>
+              <button class="hotel-card food-menu-card" data-food="${i}">
+                ${window.foodPicture(i)}
+                <h3>${food.name}</h3>
                 <p>${money(food.price)}</p>
               </button>
             `).join("")}
@@ -2184,7 +2192,7 @@ setInterval(checkTaskReminders, 15000);
 
             ${o.items.map(i => `
               <div class="hotel-row">
-                <span>${menu[i.id].name}</span>
+                <span class="food-line">${window.foodPicture(i.id)} <span>${menu[i.id].name}</span></span>
                 <strong>× ${i.qty}</strong>
               </div>
             `).join("")}
@@ -2215,7 +2223,7 @@ setInterval(checkTaskReminders, 15000);
 
             ${o.items.map(i => `
               <div class="hotel-row">
-                <span>${menu[i.id].name} × ${i.qty}</span>
+                <span class="food-line">${window.foodPicture(i.id)} <span>${menu[i.id].name} × ${i.qty}</span></span>
                 <strong>${money(i.price * i.qty)}</strong>
               </div>
             `).join("")}
