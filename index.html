@@ -687,13 +687,13 @@
     font-weight: bold;
   }
   [hidden] { display: none !important; }
-  .food-art { display: block; width: 100%; height: auto; border-radius: 10px; }
+  .food-art { display: block; width: 100%; aspect-ratio: 8 / 5; object-fit: cover; border-radius: 10px; }
   .food-menu-card { padding: 8px; overflow: hidden; transition: box-shadow .2s, transform .2s; }
   .food-menu-card:hover { box-shadow: 0 5px 16px #183d2925; transform: translateY(-2px); }
   .food-menu-card h3 { margin: 7px 4px 0; font-size: 19px; }
   .food-menu-card p { margin: 0 4px 4px; }
   .food-line { display: flex; align-items: center; gap: 10px; }
-  .food-line .food-art { width: 64px; flex: 0 0 64px; border-radius: 7px; }
+  .food-line .food-art { width: 64px; height: 44px; flex: 0 0 64px; border-radius: 7px; }
   .menu-toggle { display: none; }
   nav a[aria-current="location"] { color: var(--green); text-decoration: underline; }
   .ai-option { display: flex; align-items: center; gap: 8px; margin-top: 12px; font-size: .9rem; }
@@ -1022,12 +1022,13 @@
       </div>
 
       <div id="hotel-view"></div>
+  <p><a href="food-credits.html" target="_blank" rel="noopener">Food photo credits</a></p>
 
     </div>
   </div>
 </dialog>
 
-<script src="food-art.js?v=1"></script>
+<script src="food-art.js?v=2"></script>
 <script>
   const $ = id => document.getElementById(id);
 
