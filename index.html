@@ -686,6 +686,29 @@
     border-radius: 30px;
     font-weight: bold;
   }
+  .menu-toggle { display: none; }
+  nav a[aria-current="location"] { color: var(--green); text-decoration: underline; }
+  .ai-option { display: flex; align-items: center; gap: 8px; margin-top: 12px; font-size: .9rem; }
+  .guide-suggestions, .guide-links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+  .guide-suggestions button, .guide-links a {
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 5px 12px;
+    background: var(--card);
+    color: var(--green);
+    font-size: .9rem;
+  }
+  .guide-links a { text-decoration: underline; }
+  :focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
+  @media (max-width: 760px) {
+    .menu-toggle { display: inline-block; }
+    .navbar { min-height: 60px; }
+    .navbar nav { display: none; width: 100%; padding-bottom: 12px; }
+    .navbar nav.is-open { display: flex; }
+    html { scroll-padding-top: 75px; }
+    .project-nav { flex-wrap: nowrap; overflow-x: auto; padding-bottom: 10px; }
+    .project-nav a { flex-shrink: 0; }
+  }
 </style>
 </head>
 
@@ -695,7 +718,8 @@
   <div class="container navbar">
     <a class="logo" href="#home">Prince Mutua</a>
 
-    <nav aria-label="Main navigation">
+    <button class="btn outline menu-toggle" id="menu-toggle" aria-expanded="false" aria-controls="main-nav">Menu</button>
+    <nav id="main-nav" aria-label="Main navigation">
       <a href="#home">Home</a>
       <a href="#work">Work</a>
       <a href="#services">Services</a>
@@ -1000,6 +1024,31 @@
 
   $("year").textContent = new Date().getFullYear();
 
+  const menuToggle = $("menu-toggle");
+  const mainNav = $("main-nav");
+  function closeMenu() {
+    mainNav.classList.remove("is-open");
+    menuToggle.setAttribute("aria-expanded", "false");
+  }
+  menuToggle.onclick = () => {
+    const open = mainNav.classList.toggle("is-open");
+    menuToggle.setAttribute("aria-expanded", String(open));
+  };
+  mainNav.querySelectorAll("a").forEach(link => link.addEventListener("click", closeMenu));
+  document.addEventListener("keydown", e => { if (e.key === "Escape") closeMenu(); });
+  function updateNav() {
+    const hash = location.hash || "#home";
+    const project = projectsForNavigation.has(hash.slice(1));
+    mainNav.querySelectorAll("a").forEach(link => {
+      const current = link.getAttribute("href") === (project ? "#work" : hash);
+      if (current) link.setAttribute("aria-current", "location");
+      else link.removeAttribute("aria-current");
+    });
+  }
+  const projectsForNavigation = new Set(["calculator", "todo", "budget", "notes", "quiz", "ai", "hotel-pos"]);
+  window.addEventListener("hashchange", updateNav);
+  updateNav();
+
   $("theme").onclick = () => {
     document.body.classList.toggle("dark");
   };
@@ -1068,8 +1117,8 @@
       name: "AI Assistant",
       category: "Artificial Intelligence",
       photo: "photo-1677442136019-21780ecad995",
-      description: "A conversational assistant powered by a local AI model.",
-      features: ["Ask questions", "Generate replies using Ollama"]
+      description: "Find projects and contact details, or ask the browser AI a question.",
+      features: ["Instant portfolio navigation", "Optional on-device AI replies"]
     },
     {
       id: "hotel-pos",
@@ -1814,7 +1863,7 @@ setInterval(checkTaskReminders, 15000);
 
     content.innerHTML = `
       <p>
-        AI runs in your browser. Sending your first message downloads a model. WebGPU and a compatible browser are required.
+        Ask about projects or contact details for instant links. For other questions, an optional small AI model downloads and runs on your device.
       </p>
 
       <div class="chat-log" id="chat-log"
@@ -1828,6 +1877,14 @@ setInterval(checkTaskReminders, 15000);
         <button class="btn" id="send-chat">Send</button>
       </form>
 
+      <label class="ai-option"><input type="checkbox" id="force-ai"> Generate with AI for this question</label>
+      <button class="btn outline" id="cancel-ai" type="button" hidden>Cancel AI download or reply</button>
+      <div class="guide-suggestions" aria-label="Suggested questions">
+        <button type="button" data-question="Show all projects">Projects</button>
+        <button type="button" data-question="What services do you offer?">Services</button>
+        <button type="button" data-question="How can I contact Prince?">Contact</button>
+      </div>
+
       <button class="btn outline"
               id="reset-chat"
               style="margin-top:12px">
@@ -1836,6 +1893,13 @@ setInterval(checkTaskReminders, 15000);
     `;
 
     const log = $("chat-log");
+    $("cancel-ai").onclick = () => window.portfolioAICancel?.();
+    content.querySelectorAll("[data-question]").forEach(button => {
+      button.onclick = () => {
+        $("chat-input").value = button.dataset.question;
+        $("chat-form").requestSubmit();
+      };
+    });
 
     function bubble(text, role) {
       const el = document.createElement("div");
@@ -1884,6 +1948,23 @@ setInterval(checkTaskReminders, 15000);
       ].slice(-12);
 
       try {
+        const guide = !$("force-ai").checked && window.portfolioGuide?.(question);
+        if (guide) {
+          pending.textContent = guide.text;
+          const links = document.createElement("div");
+          links.className = "guide-links";
+          guide.links.forEach(([id, label]) => {
+            const link = document.createElement("a");
+            link.href = "#" + id;
+            link.textContent = label;
+            link.onclick = () => appDialog.close();
+            links.append(link);
+          });
+          pending.append(links);
+          messages = [...next, {role: "assistant", content: guide.text}].slice(-12);
+          return;
+        }
+        $("cancel-ai").hidden = false;
         const response = await window.portfolioAIRequest(next, status => { pending.textContent = status; });
 
         if (!response.ok) throw new Error("AI unavailable");
@@ -1899,12 +1980,15 @@ setInterval(checkTaskReminders, 15000);
           {role: "assistant", content: data.answer}
         ].slice(-12);
 
-      } catch {
+      } catch (error) {
         pending.textContent =
-          "AI could not start. Use a WebGPU-compatible browser on HTTPS and check your connection. See the message in the browser console.";
+          error?.message === "AI request cancelled."
+            ? "AI request cancelled."
+            : "The AI model could not load. Check your internet connection and try again. You can still ask about projects, services or contact details.";
       } finally {
         aiBusy = false;
 
+        if ($("cancel-ai")) $("cancel-ai").hidden = true;
         if ($("send-chat")) $("send-chat").disabled = false;
         if ($("reset-chat")) $("reset-chat").disabled = false;
 
